@@ -10,6 +10,16 @@ export default async function TailorResumePage({
 
   const job = await getSingleJobAction(id);
   const resume= await getResumeAction()
+  if (!job) {
+  return (
+    <div className="p-8">
+      <h1 className="text-2xl font-bold">Job not found</h1>
+      <p className="text-muted-foreground mt-2">
+        The job you are trying to tailor a resume for does not exist.
+      </p>
+    </div>
+  );
+}
 
   return (
     <div className="p-8 space-y-4">
@@ -19,14 +29,14 @@ export default async function TailorResumePage({
 
       <div className="rounded-lg border p-4">
         <h2 className="text-xl font-semibold">
-          {job?.position}
+          {job.position}
         </h2>
 
-        <p>{job?.company}</p>
+        <p>{job.company}</p>
 
-        <p>{job?.location}</p>
+        <p>{job.location}</p>
 
-        <p>{job?.mode}</p>
+        <p>{job.mode}</p>
       </div>
       <div className="rounded-lg border p-4">
   <h3 className="font-semibold">Resume</h3>
@@ -60,7 +70,7 @@ export default async function TailorResumePage({
 </div>
         <TailorResumeForm
   jobId={job.id}
-  initialJobDescription={job?.jobDescription ?? ""}
+  initialJobDescription={job.jobDescription ?? ""}
 />
     </div>
   );
