@@ -59,7 +59,7 @@ export default async function TailorResumePage({
   )}
 </div>
         <TailorResumeForm
-  jobId={job?.id}
+  jobId={job.id}
   initialJobDescription={job?.jobDescription ?? ""}
 />
     </div>
