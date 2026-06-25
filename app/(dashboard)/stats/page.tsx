@@ -1,0 +1,56 @@
+import ChartsContainer from "@/components/ChartsContainer";
+import StatsContainer from "@/components/StatsContainer";
+import { GlassCard } from "@/components/ui/glass-card";
+import type { Metadata } from "next";
+import { queryKeys } from "@/lib/query-keys";
+import { getChartsDataAction, getStatsAction } from "@/utils/actions";
+import {
+  dehydrate,
+  HydrationBoundary,
+  QueryClient,
+} from "@tanstack/react-query";
+import { BarChart2, BarChart3 } from "lucide-react";
+
+export const dynamic = "force-dynamic";
+
+
+async function StatsPage() {
+  const queryClient = new QueryClient();
+
+  await Promise.all([
+    queryClient.prefetchQuery({
+      queryKey: queryKeys.stats.all,
+      queryFn: () => getStatsAction(),
+    }),
+    queryClient.prefetchQuery({
+      queryKey: queryKeys.charts.all,
+      queryFn: () => getChartsDataAction(),
+    }),
+  ]);
+
+  return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <div className="mb-6">
+        <h1 className="flex items-center gap-2 text-3xl font-bold">
+          <BarChart2 className="h-7 w-7 text-primary" />
+          Statistics
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Track your application trends and status breakdown
+        </p>
+      </div>
+
+      <StatsContainer />
+
+      <GlassCard variant="sky" className="mt-16">
+        <h2 className="mb-6 flex items-center justify-center gap-2 text-center text-4xl font-semibold">
+          <BarChart3 className="h-8 w-8 text-sky-400" />
+          Monthly Applications
+        </h2>
+        <ChartsContainer />
+      </GlassCard>
+    </HydrationBoundary>
+  );
+}
+
+export default StatsPage;
